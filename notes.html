@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하네스 공부 노트</title>
+<meta name="description" content="하네스 엔지니어링을 직접 실험하며 정리한 개인 공부 노트. 개념, 실행 흐름, 개선 루프, 실험 기록, 교훈, 다음 로드맵.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" style="text-decoration:none"><i></i>하네스 공부 노트</a>
+    <nav class="scroll" id="nav" aria-label="섹션">
+      <a href="#concept">개념</a><a href="#flow">실행 흐름</a><a href="#loop">개선 루프</a>
+      <a href="#experiments">실험</a><a href="#replay">기록 비교</a><a href="#lessons">교훈</a>
+      <a href="#roadmap">로드맵</a><a href="#glossary">용어</a><a href="#commands">명령어</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band hero" id="concept">
+    <div class="wrap">
+      <h1>하네스 엔지니어링 <span>— 모델 바깥을 설계하는 일</span></h1>
+      <p class="lead">같은 모델이라도 어떤 지시와 도구, 환경, 검증을 주느냐에 따라 결과가 달라진다. 그 '바깥'을 만들고, 측정하고, 고치는 것이 하네스 엔지니어링이다. 아래 장치의 층을 눌러 보자.</p>
+      <div class="formula" aria-label="에이전트는 모델과 하네스의 합"><b>에이전트</b> = <b>모델</b> + <b class="acc">하네스</b></div>
+
+      <div class="rig">
+        <svg id="rigSvg" viewBox="0 0 560 560" role="img" aria-label="모델을 감싸는 하네스의 여섯 층"></svg>
+        <div>
+          <div class="layer-tabs" id="layerTabs" role="tablist"></div>
+          <div class="panel" id="layerPanel" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div><h3>런타임 하네스</h3><p>에이전트가 실제로 그 안에서 일하는 장치. Claude Code 자체가 하나의 런타임 하네스다. 우리가 <b>고치려는 대상</b>.</p></div>
+        <div><h3>평가 하네스</h3><p>런타임 하네스를 측정하는 장치. 과제·격리 실행·채점기·기록·비교. 이번에 만든 <code>~/harness</code> 가 이것. 고친 것이 <b>정말 나아졌는지 재는 자</b>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band plane" id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>한 번의 실행은 이렇게 흐른다</h2><p class="lead"><code>bin/run-task.sh todo-web v1 a</code> 한 줄이 하는 일. 단계를 누르거나 재생해 보자.</p></div>
+        <div class="controls"><button class="btn" id="flowPlay">▶ 재생</button></div>
+      </div>
+      <div class="steps" id="flowSteps"></div>
+      <div class="meter"><i id="flowMeter"></i></div>
+      <div class="step-detail" id="flowDetail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band" id="loop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>개선은 한 번이 아니라 순환이다</h2><p class="lead">하네스 엔지니어링의 핵심. 마지막 단계의 결론이 다음 가설이 되어 처음으로 돌아간다.</p></div>
+        <div class="controls"><button class="btn" id="loopPlay">▶ 한 바퀴</button></div>
+      </div>
+      <div class="steps" id="loopSteps"></div>
+      <div class="step-detail" id="loopDetail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band plane" id="experiments">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>실험 기록</h2><p class="lead">과제는 Todo 웹사이트. 목적은 사이트가 아니라 하네스의 레버를 하나씩 움직여 보는 것. 행을 누르면 에이전트가 한 일이 펼쳐진다.</p></div>
+        <div class="filters" id="expFilters"></div>
+      </div>
+      <div class="agg" id="expAgg"></div>
+      <div class="runs">
+        <div class="run-h"><span>실행</span><span>점수</span><span>턴</span><span>추정 비용</span><span>시간</span></div>
+        <div id="expRuns"></div>
+      </div>
+      <div class="cfg" id="expCfg"></div>
+      <p class="note">비용은 API 단가로 환산한 추정치. 구독으로 실행해 실제 청구액은 아니지만 설정끼리 비교하는 지표로 쓴다.</p>
+    </div>
+  </section>
+
+  <section class="band" id="replay">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>두 실행의 기록을 나란히</h2><p class="lead">점수가 같아도 행동은 다를 수 있다. 상대편에 없는 단계는 주황색으로 표시된다.</p></div>
+      </div>
+      <div class="replay-sel">
+        <label for="repA" class="k" style="margin:0">왼쪽</label><select id="repA"></select>
+        <label for="repB" class="k" style="margin:0">오른쪽</label><select id="repB"></select>
+        <button class="btn" id="repPlay">▶ 나란히 재생</button>
+      </div>
+      <div class="lanes"><div class="lane" id="laneA"></div><div class="lane" id="laneB"></div></div>
+    </div>
+  </section>
+
+  <section class="band plane" id="lessons">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>배운 것</h2><p class="lead">각 교훈의 근거가 된 실험으로 바로 이동할 수 있다.</p></div></div>
+      <div class="lessons" id="lessonList"></div>
+    </div>
+  </section>
+
+  <section class="band" id="roadmap">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>공부 로드맵</h2><p class="lead">실험 하나에 레버 하나. 체크 상태는 이 브라우저에만 저장된다.</p></div></div>
+      <div class="prog"><span id="progTxt"></span><div class="meter"><i id="progBar"></i></div></div>
+      <ol class="road" id="roadList"></ol>
+    </div>
+  </section>
+
+  <section class="band plane" id="glossary">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>용어</h2></div><input class="search" id="glossQ" type="search" placeholder="용어 검색 (예: 천장, grader)" aria-label="용어 검색"></div>
+      <dl class="gloss" id="glossList"></dl>
+    </div>
+  </section>
+
+  <section class="band" id="commands">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>명령어와 구조</h2><p class="lead"><code>~/harness</code> 에서 실행한다.</p></div></div>
+      <div class="cmds" id="cmdList"></div>
+      <pre class="tree" id="tree"></pre>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>개인 공부 노트 · 마지막 갱신 <span id="updated"></span> · <a href="./">← 시뮬레이터</a></span>
+    <a href="https://github.com/ksthink/harness_study">github.com/ksthink/harness_study</a>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

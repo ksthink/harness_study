@@ -1,20 +1,17 @@
 # 하네스 공부 노트
 
-하네스 엔지니어링(모델 바깥을 설계·측정·개선하는 일)을 직접 실험하며 정리하는 개인 공부 노트.
+하네스 엔지니어링(모델 바깥을 설계·측정·개선하는 일)을 직접 실험하며 배우는 개인 공부 사이트.
 
 사이트: https://blog.metaphr.dev/harness_study/
 
-## 구성
-- `index.html` — 페이지 구조
-- `assets/data.js` — **모든 내용** (층, 실행 흐름, 실험 기록, 교훈, 로드맵, 용어, 명령어)
-- `assets/app.js` — 상호작용 (도면, 단계 재생, 실험 필터, 기록 비교, 로드맵 체크)
-- `assets/style.css` — 디자인 (라이트/다크 자동)
+## 페이지
+- `index.html` — **하네스 시뮬레이터**. 과제 3개(Todo 만들기 · 버그 고치기 · 디스크 정리) × 스위치 3개(명세 · 스스로 확인 · 격리 환경)를 바꿔 실행하고, 에이전트가 일하는 모습을 실시간 콘솔로 본 뒤 채점 결과와 이유를 확인한다.
+- `notes.html` — 자세한 공부 노트 (개념 도면, 실행 흐름, 실제 실험 기록, 교훈, 로드맵, 용어).
 
-## 새 실험을 추가할 때
-`assets/data.js` 만 고친다.
-1. `experiments` 에 한 줄 추가 (점수·턴·비용·시간은 `python3 bin/summarize.py`, 행동은 `bin/trace.py <run>`)
-2. 새로 배운 게 있으면 `lessons` 에 추가 (`ref` 에 근거 실험 id)
-3. `roadmap` 의 해당 항목 `done: true`
-4. `updated` 날짜 갱신 후 push → GitHub Pages 자동 배포
+## 파일
+- `assets/sim-data.js` — 시뮬레이터 내용: 과제, 스위치, 조합별 에이전트 단계(`steps`)·채점(`grade`)·이유(`why`). `real: true` 는 실제로 돌려본 결과.
+- `assets/sim.js`, `assets/sim.css` — 시뮬레이터 동작과 디자인.
+- `assets/data.js` — 공부 노트 내용. 새 실험은 여기 `experiments` 에 추가.
+- `assets/app.js`, `assets/style.css` — 공부 노트 동작과 디자인.
 
-빌드 과정 없음. 정적 파일 그대로 배포된다.
+빌드 과정 없음. push 하면 GitHub Pages 가 그대로 배포한다.
