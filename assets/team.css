@@ -1,0 +1,111 @@
+/*
+VOICE   짧게. 한 화면에 한 가지. 설명은 필요한 순간에만 가이드로.
+COLOUR  흰 바탕, 회색 면, 주황 #ff4f00 하나. 역할마다 고정색(계획 청록, 구현 노랑, 검토 보라).
+TYPE    Geist + Noto Sans KR, 로그는 Geist Mono.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#141517);--plane:light-dark(#eef0f2,#1f2124);--ink:light-dark(#121316,#ececec);
+  --mute:light-dark(#5c6068,#9a9ea6);--line:light-dark(#dcdee2,#2e3136);--acc:#ff4f00;
+  --ok:light-dark(#1d7a46,#4cc38a);--bad:light-dark(#c0392b,#ff6b5e);
+  --planner:light-dark(#0e7c86,#3fc1cc);--builder:light-dark(#a86a00,#f0b429);--reviewer:light-dark(#7a3fb0,#b98cf0);--harness:var(--ink);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plane);color:var(--ink);font:17px/1.6 "Geist","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.page{max-width:920px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px}
+.top h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin:0 0 6px}
+.top p{margin:0 0 22px;color:var(--mute)}
+.top b{color:var(--ink)}
+.card{background:var(--bg);border-radius:16px;padding:clamp(18px,3vw,28px)}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.steps button{border:0;background:var(--bg);border-radius:12px;padding:10px 6px;display:grid;gap:2px;justify-items:center;color:var(--mute);font-size:14px}
+.steps button b{font-size:13px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--plane)}
+.steps button[aria-current=step]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--acc)}
+.steps button[aria-current=step] b{background:var(--acc);color:#fff}
+.steps button.done b{background:var(--ink);color:var(--bg)}
+
+.stage{min-height:440px}
+.stage h2{font-size:24px;margin:0 0 4px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:16px}
+.guide{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fff4ee,#2a1d16);border-radius:12px;padding:12px 14px;margin-top:18px;font-size:15px;line-height:1.55;animation:pop .3s ease}
+.guide::before{content:"💡";flex:none}
+.guide b{color:var(--acc)}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+.nav{display:flex;justify-content:space-between;margin-top:12px;gap:8px}
+.nav button{border:0;border-radius:12px;min-height:48px;padding:0 22px;font-weight:600}
+.go{background:var(--ink);color:var(--bg)}
+.ghost{background:var(--bg)}
+.nav button:disabled{opacity:.35;cursor:default}
+.foot{margin-top:28px;font-size:14px;color:var(--mute)}
+.foot a{color:inherit}
+
+/* 1 준비 */
+.tree{font:15px/1.9 "Geist Mono",monospace;display:grid;gap:4px}
+.tree button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;display:flex;gap:12px;align-items:baseline}
+.tree button span{font-family:"Geist","Noto Sans KR",sans-serif;color:var(--mute);font-size:14px}
+.tree button[aria-pressed=true]{border-color:var(--acc)}
+.tree .in{margin-left:22px}
+
+/* 2 지시 */
+.doc{font:14.5px/1.75 "Geist Mono","Noto Sans KR",monospace;background:var(--plane);border-radius:12px;padding:14px 16px;white-space:pre-wrap;margin:0}
+.doc mark{background:light-dark(#ffe3d3,#4a2a1a);color:inherit;border-radius:3px}
+.toggle{display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--plane);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:8px;min-height:36px;padding:0 14px;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px #0002}
+
+/* 3 역할 */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.role{border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start;text-align:left;background:var(--bg)}
+.role[aria-pressed=true]{border-color:var(--c)}
+.role h3{margin:0;font-size:18px;color:var(--c)}
+.role .k{font-size:12px;color:var(--mute);margin-bottom:-6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font:12.5px "Geist Mono",monospace;border-radius:6px;padding:2px 7px;background:var(--plane)}
+.chip.no{text-decoration:line-through;color:var(--mute);opacity:.6}
+.perm{font-size:14px}
+.role q{font-size:14px;color:var(--mute);quotes:none}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mute)}
+.flow i{font-style:normal;background:var(--plane);border-radius:8px;padding:4px 10px;color:var(--ink)}
+
+/* 4 실행 */
+.cmd{font:14px "Geist Mono",monospace;background:#121316;color:#d6d8dc;border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.cmd::before{content:"$ ";color:#7d828a}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.bar .go,.bar .ghost{border:0;border-radius:10px;min-height:40px;padding:0 16px;font-weight:600}
+.bar .ghost{background:var(--plane)}
+.clock{font:14px "Geist Mono",monospace;color:var(--mute);margin-left:auto}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lane{background:var(--plane);border-radius:12px;padding:10px;min-height:120px;border-top:4px solid var(--c);transition:background .2s}
+.lane.on{background:light-dark(#fff,#26282c);box-shadow:0 0 0 2px var(--c)}
+.lane h4{margin:0 0 6px;font-size:14px;color:var(--c);display:flex;justify-content:space-between}
+.lane h4 span{color:var(--mute);font-weight:400}
+.lane p{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}
+.log{font:13px/1.65 "Geist Mono","Noto Sans KR",monospace;background:#121316;color:#d6d8dc;border-radius:12px;padding:12px 14px;height:260px;overflow:auto;margin-top:10px}
+.log div{white-space:pre-wrap;word-break:break-all;animation:pop .2s}
+.log .t{color:#7d828a}
+.log .planner{color:#3fc1cc}.log .builder{color:#f0b429}.log .reviewer{color:#b98cf0}.log .harness{color:#fff;font-weight:600}
+
+/* 5 검증 */
+.gates{display:grid;gap:8px}
+.gate{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gate .ic{font-size:22px;text-align:center}
+.gate b{font-size:16px}
+.gate small{grid-column:2;color:var(--mute);font-size:14px}
+.gate .v{grid-row:1/3;grid-column:3;font:600 15px "Geist Mono",monospace;white-space:nowrap}
+.gate .v.ok{color:var(--ok)}.gate .v.bad{color:var(--bad)}
+.arrow{text-align:center;color:var(--mute);font-size:13px;margin:-2px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:500}
+.badge{font-size:12.5px;border-radius:999px;padding:2px 9px;background:var(--plane);color:var(--mute)}
+.badge.real{background:var(--acc);color:#fff}
+
+@media (max-width:700px){
+  .roles{grid-template-columns:1fr}
+  .lanes{grid-template-columns:repeat(2,1fr)}
+  .steps button{font-size:12px;padding:8px 2px}
+}

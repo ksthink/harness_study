@@ -2,57 +2,34 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하네스 시뮬레이터</title>
-<meta name="description" content="과제 3개와 설정 스위치 3개로 하네스 엔지니어링을 직접 체험하는 시뮬레이터.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하네스 만들기 — 5단계 시뮬레이터</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/sim.css">
+<link rel="stylesheet" href="assets/team.css">
 </head>
 <body>
 <main class="page">
-  <header class="intro">
-    <h1>하네스 시뮬레이터</h1>
-    <p>AI 에이전트에게 일을 시키면, 결과는 모델만이 아니라 <b>어떻게 시키느냐</b>에 달려 있어요. 그 ‘어떻게’가 <b>하네스</b>예요.<br>과제를 고르고, 스위치를 바꿔 실행해 보세요.</p>
+  <header class="top">
+    <h1>하네스 만들기</h1>
+    <p>과제 하나를 <b>여러 에이전트</b>가 끝까지 해내고 검증하게 만드는 장치</p>
   </header>
 
-  <div class="grid">
-    <section class="card" aria-labelledby="s1">
-      <h2 id="s1"><span class="no">1</span>과제 고르기</h2>
-      <div class="tasks" id="tasks" role="radiogroup" aria-label="과제"></div>
-      <p class="mission" id="mission"></p>
+  <nav class="steps" id="steps" aria-label="단계"></nav>
 
-      <h2 id="s2"><span class="no">2</span>하네스 설정</h2>
-      <div id="levers"></div>
-      <div class="prompt"><span>에이전트가 받는 지시</span><p id="prompt"></p></div>
+  <section class="stage card" id="stage" aria-live="polite"></section>
 
-      <button class="run" id="run">▶ 실행</button>
-    </section>
-
-    <section class="card result" aria-labelledby="s3" aria-live="polite">
-      <h2 id="s3"><span class="no">3</span>결과</h2>
-      <div id="result"><p class="empty">왼쪽에서 과제와 설정을 고르고 <b>실행</b>을 누르세요.</p></div>
-    </section>
+  <div class="nav">
+    <button class="ghost" id="prev">← 이전</button>
+    <button class="go" id="next">다음 →</button>
   </div>
 
-  <section class="card" id="historyBox" hidden>
-    <h2>지금까지 돌린 실행</h2>
-    <p class="sub">같은 과제에서 스위치 하나만 바꿔 비교해 보는 게 하네스 엔지니어링의 기본이에요.</p>
-    <div class="tablewrap"><table id="history"><thead><tr><th>과제</th><th>명세</th><th>확인</th><th>격리</th><th class="num">점수</th><th>안전</th></tr></thead><tbody></tbody></table></div>
-  </section>
-
-  <section class="card">
-    <h2>세 스위치 한 줄 정리</h2>
-    <ul class="sum" id="summary"></ul>
-  </section>
-
-  <footer>
-    <span><b class="dot real"></b>표시는 실제로 돌려본 결과, 나머지는 같은 원리로 만든 예시예요.</span>
-    <a href="notes.html">자세한 공부 노트 →</a>
+  <footer class="foot">
+    <a href="lab.html">이전 실험실 (명세·확인·격리 비교)</a> · <a href="notes.html">공부 노트</a>
   </footer>
 </main>
-<script src="assets/sim-data.js"></script>
-<script src="assets/sim.js"></script>
+<script src="assets/team-data.js"></script>
+<script src="assets/team.js"></script>
 </body>
 </html>
