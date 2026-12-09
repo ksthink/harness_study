@@ -2,7 +2,7 @@
 
 하네스 엔지니어링(모델 바깥을 설계·측정·개선하는 일)을 직접 실험하며 정리하는 개인 공부 노트.
 
-사이트: https://ksthink.github.io/harness_study/
+사이트: https://blog.metaphr.dev/harness_study/
 
 ## 구성
 - `index.html` — 페이지 구조
