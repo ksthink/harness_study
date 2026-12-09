@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서버 실습 미션 — 하네스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/team.css">
+<style>
+.m{margin-bottom:14px}
+.m h2{font-size:21px;margin:0 0 2px;display:flex;gap:10px;align-items:center}
+.m h2 .badge{font-weight:500}
+.m .lead{margin-bottom:12px}
+.pane{font-size:13px;color:var(--mute);margin:10px 0 4px}
+.chk{display:grid;gap:6px;margin-top:12px}
+.chk label{display:flex;gap:10px;align-items:flex-start;font-size:15px;background:var(--plane);border-radius:10px;padding:9px 12px;cursor:pointer}
+.chk input{margin-top:5px;accent-color:var(--acc)}
+.chk label:has(input:checked){color:var(--mute);text-decoration:line-through}
+.done-all{display:none;color:var(--ok);font-weight:600;margin-top:8px}
+.m.complete .done-all{display:block}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <h1>서버 실습 미션</h1>
+    <p>herdr에서 <b>창 두 개</b>를 열어요. 왼쪽은 실행, 오른쪽은 <code>bin/team-watch.py latest</code>로 지켜보기.</p>
+  </header>
+
+  <section class="card m" data-m="1">
+    <h2>미션 1 · 역할 바꾸기 <span class="badge">지시문</span></h2>
+    <p class="lead">검토 담당을 더 깐깐하게 만들고, 행동이 바뀌는지 봐요.</p>
+    <p class="pane">① 지시문 열기</p>
+    <pre class="cmd">cd ~/harness && cp roles/reviewer.md roles/reviewer.md.bak && nano roles/reviewer.md</pre>
+    <p class="pane">② 맨 아래에 한 줄 추가 → 저장(Ctrl+O, Enter, Ctrl+X)</p>
+    <pre class="doc">경계값(0, 최댓값, 최댓값+1, 음수, 소수)은 반드시 직접 실행해 확인하라.</pre>
+    <p class="pane">③ 실행</p>
+    <pre class="cmd">bin/run-team.sh korean-won-noex m1</pre>
+    <div class="chk">
+      <label><input type="checkbox">검토 담당의 Bash 명령에 경계값이 보인다</label>
+      <label><input type="checkbox">검토 담당의 턴·비용이 전보다 늘었다 (REPORT.md 비교)</label>
+    </div>
+    <div class="guide"><div><b>역할 = 지시문</b>. 같은 모델이라도 지시문 몇 줄로 행동이 달라져요. 대신 꼼꼼할수록 비용도 늘어요.</div></div>
+    <p class="done-all">✓ 미션 1 완료</p>
+  </section>
+
+  <section class="card m" data-m="2">
+    <h2>미션 2 · 계획 승인하기 <span class="badge">사람 개입</span></h2>
+    <p class="lead">계획이 나오면 하네스가 멈추고 <b>내 승인</b>을 기다려요.</p>
+    <p class="pane">① 승인 게이트를 켜고 실행</p>
+    <pre class="cmd">HUMAN_GATE=1 bin/run-team.sh korean-won-noex m2</pre>
+    <p class="pane">② 계획이 화면에 나오면, 다른 창에서 고치기 (경로는 화면에 표시돼요)</p>
+    <pre class="doc">## 완료 기준 에 한 줄 추가:
+- 1000000000000 → Error</pre>
+    <p class="pane">③ 실행 창으로 돌아와 Enter (반려하려면 q)</p>
+    <div class="chk">
+      <label><input type="checkbox">지켜보기 창에 🙋 승인 대기 → 승인 완료가 보인다</label>
+      <label><input type="checkbox">구현 담당이 내가 추가한 기준을 확인한다</label>
+      <label><input type="checkbox">q 로 반려해 보고, 하네스가 바로 멈추는 것도 본다</label>
+    </div>
+    <div class="guide"><div><b>사람 승인 게이트</b>. 가장 싼 개입 지점은 <b>계획</b>이에요. 코드가 생기기 전에 방향을 바로잡아요.</div></div>
+    <p class="done-all">✓ 미션 2 완료</p>
+  </section>
+
+  <section class="card m" data-m="3">
+    <h2>미션 3 · 루프 일 시키기 <span class="badge">검증</span></h2>
+    <p class="lead">한 번에 못 끝내는 과제를 만들어서 <b>되돌리기</b>가 실제로 돌게 해요.</p>
+    <p class="pane">① 과제 복사</p>
+    <pre class="cmd">cp -r tasks/korean-won-noex tasks/my-task && nano tasks/my-task/prompt.md</pre>
+    <p class="pane">② 규칙 몇 개를 지우거나 흐리게 바꾸기 (예: 7번 규칙 삭제)</p>
+    <p class="pane">③ 실행</p>
+    <pre class="cmd">bin/run-team.sh my-task m3</pre>
+    <div class="chk">
+      <label><input type="checkbox">자동 검사 ✗ 또는 검토 반려가 나온다</label>
+      <label><input type="checkbox">↩ 되돌리기 후 라운드 2가 시작된다</label>
+      <label><input type="checkbox">끝까지 안 되면 ⛔ 최대 라운드에서 멈춘다</label>
+    </div>
+    <div class="guide"><div><b>명세가 흐리면</b> 검사(숨겨진 기준)와 에이전트의 이해가 어긋나요. 루프가 메울 수 있는 틈과 못 메우는 틈을 구분해 보세요.</div></div>
+    <p class="done-all">✓ 미션 3 완료</p>
+  </section>
+
+  <footer class="foot"><a href="conduct.html">← 지휘자 되기</a> · <a href="index.html">5단계 시뮬레이터</a></footer>
+</main>
+<script>
+document.querySelectorAll('.m').forEach(m => {
+  const boxes = [...m.querySelectorAll('input')], key = 'mission-' + m.dataset.m;
+  const saved = JSON.parse(localStorage.getItem(key) || '[]');
+  const sync = () => { m.classList.toggle('complete', boxes.every(b => b.checked)); localStorage.setItem(key, JSON.stringify(boxes.map(b => b.checked))); };
+  boxes.forEach((b, i) => { b.checked = !!saved[i]; b.onchange = sync; });
+  sync();
+});
+</script>
+</body>
+</html>

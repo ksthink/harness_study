@@ -109,3 +109,23 @@ th{font-size:13px;color:var(--mute);font-weight:500}
   .lanes{grid-template-columns:repeat(2,1fr)}
   .steps button{font-size:12px;padding:8px 2px}
 }
+
+/* 지휘자 되기 */
+.hud{display:flex;gap:18px;flex-wrap:wrap;padding:12px 18px;margin-bottom:12px;font:14px "Geist Mono",monospace;color:var(--mute)}
+.hud b{color:var(--ink);font-weight:600}
+.feed{font:13.5px/1.7 "Geist Mono","Noto Sans KR",monospace;background:#121316;color:#d6d8dc;border-radius:12px;padding:12px 14px;min-height:120px;max-height:300px;overflow:auto}
+.feed div{animation:pop .2s}
+.feed .planner{color:#3fc1cc}.feed .builder{color:#f0b429}.feed .reviewer{color:#b98cf0}.feed .harness{color:#fff;font-weight:600}.feed .you{color:#ff8a4f;font-weight:600}
+.ask{margin-top:16px;border:2px solid var(--acc);border-radius:14px;padding:16px;animation:pop .3s}
+.ask h3{margin:0 0 4px;font-size:18px}
+.ask p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.ask pre{margin:0 0 12px}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-size:16px}
+.choices button:hover{border-color:var(--acc)}
+.choices small{display:block;color:var(--mute);font-size:13.5px}
+.review{display:grid;gap:8px;margin-top:14px}
+.review div{border-radius:10px;padding:10px 14px;font-size:15px;background:var(--plane)}
+.review .good{box-shadow:inset 4px 0 0 var(--ok)}.review .meh{box-shadow:inset 4px 0 0 var(--bad)}
+.big{font-size:52px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:22px;color:var(--mute)}
